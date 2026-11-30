@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE DAILY ATLAS — Sunday 29 November 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1024px; height: 1024px; background: #f6f1e6; color: #141414;
+    font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+  .page { width: 1024px; height: 1024px; padding: 12px 16px 10px; }
+  /* ---- top strip ---- */
+  .topstrip { display: flex; justify-content: space-between; font-size: 11px;
+    letter-spacing: 2px; font-weight: bold; border-bottom: 1px solid #141414;
+    padding-bottom: 4px; }
+  /* ---- masthead ---- */
+  .mast { text-align: center; padding: 6px 0 2px; }
+  .mast h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 66px;
+    line-height: 0.95; letter-spacing: 4px; }
+  .mast .sub { font-size: 13px; letter-spacing: 3px; font-weight: bold; margin-top: 4px; }
+  .rule-double { border-top: 4px solid #141414; border-bottom: 1px solid #141414;
+    height: 4px; margin: 6px 0; }
+  .dateline { display: flex; justify-content: space-between; font-size: 15px;
+    font-weight: bold; letter-spacing: 1px; padding: 2px 0 6px; }
+  .dateline .date { font-family: Georgia, serif; font-size: 19px; }
+  /* ---- generic cards ---- */
+  .card { border: 1px solid #141414; padding: 7px 9px; background: #fbf8ef;
+    overflow: hidden; }
+  .kicker { font-size: 10px; font-weight: bold; letter-spacing: 2px; color: #a31621; }
+  .card h2 { font-family: Georgia, serif; font-size: 19px; line-height: 1.08; margin: 2px 0 3px; }
+  .card p { font-size: 12.5px; line-height: 1.32; }
+  .src { font-size: 9.5px; letter-spacing: 1px; color: #444; margin-top: 4px;
+    font-weight: bold; }
+  .tag { display: inline-block; background: #141414; color: #f6f1e6; font-size: 9px;
+    letter-spacing: 1.5px; padding: 1px 5px; font-weight: bold; }
+  .tag.red { background: #a31621; }
+  /* ---- rows ---- */
+  .row { display: flex; gap: 10px; margin-top: 8px; }
+  /* ---- hero ---- */
+  .hero { width: 628px; height: 268px; border: 2px solid #141414; padding: 7px 11px;
+    background: #fffdf4; position: relative; overflow: hidden; }
+  .hero .flagbar { height: 7px; display: flex; margin: 4px 0 5px; }
+  .hero .flagbar .r { background: #aa151b; flex: 1; }
+  .hero .flagbar .y { background: #f1bf00; flex: 2; }
+  .hero h2 { font-family: Georgia, serif; font-size: 34px; line-height: 1.0;
+    padding-right: 158px; }
+  .hero .deck { font-size: 14px; line-height: 1.3; margin-top: 4px;
+    padding-right: 158px; }
+  .hero .deck b { color: #a31621; }
+  .seats { margin-top: 7px; }
+  .seatrow { display: flex; align-items: center; gap: 6px; margin-top: 3px;
+    font-size: 11.5px; font-weight: bold; }
+  .seatrow .lbl { width: 52px; }
+  .seatrow .bar { height: 13px; background: #a31621; }
+  .seatrow .bar.psoe { background: #c0392b; }
+  .seatrow .bar.vox { background: #1f6f3a; }
+  .seatrow .num { font-size: 11.5px; }
+  .majority { font-size: 11px; margin-top: 5px; }
+  .majority b { color: #a31621; }
+  .heroscene { position: absolute; right: 11px; top: 56px; width: 148px; text-align: center; }
+  .heroscene .cap { font-size: 9px; letter-spacing: 1px; color: #555; margin-top: 2px; }
+  .sidecol { width: 354px; height: 268px; display: flex; flex-direction: column; gap: 8px; }
+  .sidecol .card { flex: 1; padding: 6px 8px; }
+  .sidecol .card h2 { font-size: 16px; }
+  .sidecol .card p { font-size: 11px; }
+  /* ---- row 2 ---- */
+  .row2 .card { width: 324px; height: 172px; }
+  .row2 .card h2 { font-size: 18px; }
+  .row2 .card p { font-size: 12px; }
+  /* ---- row 3: map + minis ---- */
+  .mapcard { width: 628px; height: 190px; padding: 5px 9px; }
+  .mapcard h3 { font-size: 12px; letter-spacing: 2px; }
+  .maplegend { font-size: 9.5px; line-height: 1.45; color: #333; margin-top: 2px; }
+  .minis { width: 354px; height: 190px; display: flex; flex-direction: column; gap: 5px; }
+  .mini { border: 1px solid #141414; background: #fbf8ef; padding: 3px 7px; flex: 1;
+    overflow: hidden; }
+  .mini h2 { font-family: Georgia, serif; font-size: 12px; line-height: 1.1; }
+  .mini p { font-size: 10.5px; line-height: 1.2; }
+  /* ---- strips ---- */
+  .strip { border: 1px solid #141414; background: #141414; color: #f6f1e6;
+    margin-top: 8px; padding: 5px 10px; }
+  .strip h3 { font-size: 12px; letter-spacing: 2px; margin-bottom: 3px; }
+  .strip .cols { display: flex; gap: 18px; font-size: 11.5px; line-height: 1.4; }
+  .strip .cols div { flex: 1; }
+  .strip b { color: #f1bf00; }
+  .utc { background: #fffdf4; color: #141414; border: 2px solid #141414; }
+  .utc h3 { color: #a31621; }
+  .utc .cols { font-size: 11.5px; }
+  .utc b { color: #a31621; }
+  .also { margin-top: 6px; font-size: 11px; line-height: 1.35; }
+  .also b { letter-spacing: 1.5px; }
+  .foot { text-align: center; font-size: 9.5px; color: #555; margin-top: 4px;
+    letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topstrip"><span>THE WORLD IN ONE PAGE</span><span>No. 29 &middot; SUNDAY EDITION</span><span>ONE DAY &middot; ONE PICTURE</span></div>
+
+  <div class="mast">
+    <h1>THE DAILY ATLAS</h1>
+    <div class="sub">SUMMING UP THE WORLD&rsquo;S NEWS &mdash; IN ONE IMAGE</div>
+  </div>
+  <div class="rule-double"></div>
+  <div class="dateline"><span class="date">SUNDAY 29 NOVEMBER 2026</span><span>SPAIN VOTES &middot; DAVIS CUP FINAL &middot; LA QUAKE AFTERMATH</span></div>
+
+  <!-- HERO ROW -->
+  <div class="row" style="margin-top:2px">
+    <div class="hero">
+      <div><span class="tag red">SPAIN DECIDES &middot; ELECTION RESULT</span> <span class="tag">CONFIRMED</span></div>
+      <div class="flagbar"><span class="r"></span><span class="y"></span><span class="r"></span></div>
+      <h2>FEIJ&Oacute;O&rsquo;S PP WINS SPAIN</h2>
+      <p class="deck">The People&rsquo;s Party takes <b>132&ndash;134 seats</b>; the Socialists (PSOE) <b>115&ndash;117</b>; Vox <b>50&ndash;52</b>. Together PP + Vox hold <b>184&ndash;186 seats</b> &mdash; past the 176 needed for a majority.</p>
+      <div class="heroscene">
+        <svg width="150" height="86" viewBox="0 0 150 86">
+          <rect x="35" y="34" width="80" height="48" fill="#aa151b" stroke="#141414" stroke-width="2"/>
+          <rect x="35" y="34" width="80" height="12" fill="#f1bf00"/>
+          <rect x="62" y="20" width="26" height="18" fill="#fffdf4" stroke="#141414" stroke-width="2"/>
+          <rect x="30" y="82" width="90" height="3" fill="#141414"/>
+          <text x="75" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#fffdf4" font-family="Georgia, serif">PP</text>
+        </svg>
+        <div class="cap">THE BALLOT BOX &mdash; MADRID</div>
+      </div>
+      <div class="seats">
+        <div class="seatrow"><span class="lbl">PP</span><span class="bar" style="width:190px"></span><span class="num">132&ndash;134</span></div>
+        <div class="seatrow"><span class="lbl">PSOE</span><span class="bar psoe" style="width:165px"></span><span class="num">115&ndash;117</span></div>
+        <div class="seatrow"><span class="lbl">VOX</span><span class="bar vox" style="width:73px"></span><span class="num">50&ndash;52</span></div>
+      </div>
+      <p class="majority"><b>PP + Vox 184&ndash;186</b> &mdash; majority is 176 of 350 seats. S&aacute;nchez concedes after eight years in power. Turnout about <b>79%</b>, the highest since Spain became a democracy.</p>
+      <div class="src">CONFIRMED &middot; REUTERS / USA TODAY / THE TIMES &mdash; POLLS CLOSED 20:00 CET, RESULTS OUT ON THE NIGHT OF 29 NOV</div>
+    </div>
+    <div class="sidecol">
+      <div class="card">
+        <div class="kicker">DAVIS CUP &middot; BOLOGNA</div>
+        <h2>Italy v Spain for the Davis Cup</h2>
+        <p>Defending champions Italy meet Spain in the final, 15:00 CET. Spain reached it by beating England 2-0 (Jodar, Alcaraz). No result yet at press time.</p>
+        <div class="src">CONFIRMED &middot; ATP TOUR</div>
+      </div>
+      <div class="card">
+        <div class="kicker">WORLD CHESS &middot; GAME 4</div>
+        <h2>Fourth draw in a row: 2&ndash;2</h2>
+        <p>Gukesh and Sindarov draw again in game 4 of the World Championship. The match stays level at 2&ndash;2.</p>
+        <div class="src">REPORTED &middot; AP</div>
+      </div>
+      <div class="card">
+        <div class="kicker">TAIWAN &middot; LOCAL ELECTIONS</div>
+        <h2>DPP loses Taipei mayor race</h2>
+        <p>The DPP loses the Taipei mayoral race; the KMT holds Taipei and New Taipei, results reported on 29 November.</p>
+        <div class="src">REPORTED &middot; REUTERS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="row row2">
+    <div class="card">
+      <div class="kicker">EARTHQUAKE &middot; LOS ANGELES &middot; 28 NOV</div>
+      <h2>M5.0 quake rattles Los Angeles</h2>
+      <svg width="300" height="28" viewBox="0 0 300 34" style="margin:2px 0">
+        <polyline points="0,17 40,17 55,4 70,30 85,10 95,24 110,17 150,17 165,2 180,32 195,8 210,26 225,17 300,17" fill="none" stroke="#a31621" stroke-width="2.5"/>
+      </svg>
+      <p>A magnitude 5.0 quake off Manhattan Beach, 09:30 on 28 Nov &mdash; the biggest in LA since 2014. Glass broke at LAX; a flare lit up the Chevron refinery at El Segundo. USGS Green Alert.</p>
+      <div class="src">CONFIRMED &middot; USGS / AP &mdash; 28 NOV, REPORTED WIDELY 29 NOV</div>
+    </div>
+    <div class="card">
+      <div class="kicker">NEW YORK &middot; 28 NOV</div>
+      <h2>Macy&rsquo;s 100th parade marches on</h2>
+      <p>After the first delay in its history &mdash; the Thanksgiving storm &mdash; the 100th Macy&rsquo;s parade finally goes ahead on 28 Nov, with LL Cool J and Gloria Gaynor. A Hawaii band raised $700,000+.</p>
+      <div class="src">CONFIRMED &middot; AP / CNN</div>
+    </div>
+    <div class="card">
+      <div class="kicker">MYANMAR &middot; 28 NOV</div>
+      <h2>At least 21 killed at a wedding</h2>
+      <p>An airstrike hits a wedding in Moe Bye on 28 Nov: at least 21 dead, among them 5 children, and 40+ hurt. A school strike in In Yon on 26 Nov killed about 30.</p>
+      <div class="src">REPORTED &middot; AFP / AP</div>
+    </div>
+  </div>
+
+  <!-- ROW 3: MAP + MINIS -->
+  <div class="row">
+    <div class="card mapcard">
+      <h3>WHERE IT HAPPENED</h3>
+      <svg width="600" height="108" viewBox="0 0 600 118">
+        <rect x="0" y="0" width="600" height="118" fill="#dce9f2"/>
+        <!-- rough continents -->
+        <path d="M52,18 L138,14 L160,30 L150,52 L120,66 L96,58 L70,64 L52,44 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <path d="M118,72 L150,72 L158,96 L140,112 L124,96 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <path d="M262,22 L330,16 L352,30 L344,52 L320,62 L296,56 L272,58 L258,40 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <path d="M296,64 L322,64 L330,86 L314,108 L300,88 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <path d="M350,20 L470,12 L520,26 L512,52 L470,66 L420,60 L380,64 L352,44 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <path d="M500,84 L540,82 L552,96 L528,106 L502,98 Z" fill="#e8e0c8" stroke="#999" stroke-width="0.7"/>
+        <g font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle">
+          <g><circle cx="274" cy="50" r="8" fill="#a31621"/><text x="274" y="54" fill="#fff">1</text></g>
+          <g><circle cx="281" cy="28" r="8" fill="#a31621"/><text x="281" y="32" fill="#fff">12</text></g>
+          <g><circle cx="302" cy="40" r="8" fill="#a31621"/><text x="302" y="44" fill="#fff">2</text></g>
+          <g><circle cx="337" cy="31" r="8" fill="#a31621"/><text x="337" y="35" fill="#fff">7</text></g>
+          <g><circle cx="341" cy="57" r="8" fill="#a31621"/><text x="341" y="61" fill="#fff">8</text></g>
+          <g><circle cx="360" cy="70" r="8" fill="#a31621"/><text x="360" y="74" fill="#fff">10</text></g>
+          <g><circle cx="366" cy="57" r="8" fill="#a31621" stroke="#fff" stroke-width="1"/><text x="366" y="61" fill="#fff">9</text></g>
+          <g><circle cx="402" cy="53" r="8" fill="#a31621"/><text x="402" y="57" fill="#fff">6</text></g>
+          <g><circle cx="445" cy="72" r="8" fill="#a31621"/><text x="445" y="76" fill="#fff">5</text></g>
+          <g><circle cx="486" cy="65" r="8" fill="#a31621"/><text x="486" y="69" fill="#fff">11</text></g>
+          <g><circle cx="86" cy="54" r="8" fill="#a31621"/><text x="86" y="58" fill="#fff">3</text></g>
+          <g><circle cx="160" cy="45" r="8" fill="#a31621"/><text x="160" y="49" fill="#fff">4</text></g>
+        </g>
+      </svg>
+      <div class="maplegend"><b>1</b> Madrid &middot; <b>2</b> Bologna &middot; <b>3</b> Los Angeles &middot; <b>4</b> New York &middot; <b>5</b> Moe Bye &middot; <b>6</b> Asadabad &middot; <b>7</b> Nizhyn &middot; <b>8</b> Gaza City &middot; <b>9</b> Kuwait &middot; <b>10</b> Riyadh &middot; <b>11</b> Taipei &middot; <b>12</b> London</div>
+    </div>
+    <div class="minis">
+      <div class="mini">
+        <h2>Blast near Afghan school kills 10</h2>
+        <p>Shagai, Asadabad, 28 Nov: 10 dead, most pupils; 110 hurt. <span class="src">REPORTED &middot; AP</span></p>
+      </div>
+      <div class="mini">
+        <h2>Russian drones kill 10 in Ukraine</h2>
+        <p>28 Nov: 7 in Nizhyn, 1 in Kyiv, 2 in Zaporizhzhia. <span class="src">REPORTED &middot; AP</span></p>
+      </div>
+      <div class="mini">
+        <h2>Strike on MSF clinic in Gaza City</h2>
+        <p>Night of 27 Nov: 2 guards killed; 17 MSF staff dead in all. <span class="src">CONFIRMED &middot; MSF</span></p>
+      </div>
+      <div class="mini">
+        <h2>Houthis claim Riyadh airport attack</h2>
+        <p>Claim reported 29 Nov; Saudi confirms interceptions. <span class="src">REPORTED &middot; REUTERS</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTC STRIP -->
+  <div class="strip utc">
+    <h3>THE DAY IN UTC &mdash; SUNDAY 29 NOVEMBER</h3>
+    <div class="cols">
+      <div><b>08:00 UTC</b> &mdash; Spain&rsquo;s polling stations open (09:00 CET)</div>
+      <div><b>14:00 UTC</b> &mdash; Davis Cup final begins in Bologna (15:00 CET)</div>
+      <div><b>19:00 UTC</b> &mdash; Spain&rsquo;s polls close (20:00 CET); results start to come out</div>
+      <div><b>NIGHT, SPAIN TIME</b> &mdash; Official result: the PP wins</div>
+    </div>
+  </div>
+
+  <!-- DATE CHECK -->
+  <div class="strip">
+    <h3>DATE CHECK &mdash; WHAT HAPPENED WHEN</h3>
+    <div class="cols">
+      <div><b>29 NOV:</b> Spain votes + result &middot; Davis Cup final &middot; Houthi claim &middot; Chess game 4 &middot; Taipei</div>
+      <div><b>28 NOV, REPORTED 29 NOV:</b> LA quake &middot; Macy&rsquo;s parade &middot; Myanmar &middot; Afghanistan &middot; Russia drone strikes</div>
+      <div><b>26&ndash;27 NOV CONTEXT:</b> Thanksgiving storm &middot; Kuwait attack &middot; MSF clinic, Gaza, 27 Nov</div>
+    </div>
+  </div>
+
+  <!-- ALSO -->
+  <div class="also"><b>ALSO:</b> Iran drone attack on Kuwait, 26 Nov (2 Italian technicians killed) &middot; UK net migration lowest since 1997 &middot; AI &ldquo;bombshell&rdquo; on encryption (Guardian) &middot; Hackers breach US Air Force Cloud One (Reuters) &middot; Iowa ammo plant blast &mdash; EPA: no lead in drinking water &middot; India Lok Sabha delimitation bill &middot; Rishabh Pant passes Stokes as top WTC six-hitter &middot; Costa Rica held UN rapporteur Albanese 2 nights (REPORTED).</div>
+
+  <div class="foot">Sources: Reuters &middot; USA Today &middot; The Times &middot; AP &middot; AFP &middot; ATP Tour &middot; MSF &middot; USGS &middot; CNN &middot; The Hindu &mdash; THE DAILY ATLAS, Sunday 29 November 2026</div>
+
+</div>
+</body>
+</html>
